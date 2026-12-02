@@ -59,109 +59,55 @@ Compare the original, eroded, and dilated images.
 
 ## Developed By
 
-**Name:** RAGUL S
+### Name: Ragul S
 
-**Register No:** 212225230222
-
-## PROGRAM
-
-### Original Image
-
-- A text image containing characters is displayed.
-- The image serves as the input for morphological processing.
-```python
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Step 2: Create a blank black image
-img = np.zeros((200, 600), dtype=np.uint8)
-
-# Step 3: Insert white text on the image
-cv2.putText(img, "ASHWIN", (30, 140), cv2.FONT_HERSHEY_SIMPLEX,
-            3, 255, 5, cv2.LINE_AA)
-
-# Step 4: Display the original image
-plt.figure(figsize=(8, 4))
-plt.imshow(img, cmap="gray")
-plt.title("Original Image")
-plt.axis("off")
-plt.show()
+### Register No: 212225230222
 ```
-### Erosion
-
-- Original image is displayed.
-- Eroded image is displayed.
-- The thickness of the characters is reduced.
-- Object boundaries shrink inward.
-```python
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 
-img = np.zeros((200, 600), dtype=np.uint8)
-cv2.putText(img, "ASHWIN", (30, 140), cv2.FONT_HERSHEY_SIMPLEX,
-            3, 255, 5, cv2.LINE_AA)
+img = np.zeros((400, 600), dtype=np.uint8)
 
-# Step 5: Structuring element (kernel)
+cv2.putText(img, "IMAGE PROCESSING", (80, 200),
+            cv2.FONT_HERSHEY_SIMPLEX, 1.5, 255, 3)
+
 kernel = np.ones((5, 5), np.uint8)
 
-# Step 6: Erosion shrinks the white text inward
-eroded = cv2.erode(img, kernel, iterations=1)
+erosion = cv2.erode(img, kernel, iterations=1)
+
+dilation = cv2.dilate(img, kernel, iterations=1)
 
 plt.figure(figsize=(12, 4))
-plt.subplot(1, 2, 1)
+
+plt.subplot(1, 3, 1)
 plt.imshow(img, cmap="gray")
-plt.title("Original Image")
+plt.title("Original")
 plt.axis("off")
 
-plt.subplot(1, 2, 2)
-plt.imshow(eroded, cmap="gray")
-plt.title("Eroded Image")
+plt.subplot(1, 3, 2)
+plt.imshow(erosion, cmap="gray")
+plt.title("Erosion")
 plt.axis("off")
+
+plt.subplot(1, 3, 3)
+plt.imshow(dilation, cmap="gray")
+plt.title("Dilation")
+plt.axis("off")
+
+plt.tight_layout()
 plt.show()
 ```
-### Dilation
 
-- Original image is displayed.
-- Dilated image is displayed.
-- The thickness of the characters increases.
-- Object boundaries expand outward.
-```python
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
-
-img = np.zeros((200, 600), dtype=np.uint8)
-cv2.putText(img, "ASHWIN", (30, 140), cv2.FONT_HERSHEY_SIMPLEX,
-            3, 255, 5, cv2.LINE_AA)
-
-# Same kernel as erosion
-kernel = np.ones((5, 5), np.uint8)
-
-# Step 7: Dilation expands the white text outward
-dilated = cv2.dilate(img, kernel, iterations=1)
-
-plt.figure(figsize=(12, 4))
-plt.subplot(1, 2, 1)
-plt.imshow(img, cmap="gray")
-plt.title("Original Image")
-plt.axis("off")
-
-plt.subplot(1, 2, 2)
-plt.imshow(dilated, cmap="gray")
-plt.title("Dilated Image")
-plt.axis("off")
-plt.show()
-```
 ## Output
 
 ### Original Image
 
 - A text image containing characters is displayed.
 - The image serves as the input for morphological processing.
-<img width="640" height="248" alt="download" src="https://github.com/user-attachments/assets/f71d3c4d-ae81-494b-b8a8-60a5e45919a9" />
+<img width="360" height="268" alt="image" src="https://github.com/user-attachments/assets/a07531cc-9b12-4abc-9969-cf2c7f440388" />
 
+  
 
 ### Erosion
 
@@ -169,7 +115,8 @@ plt.show()
 - Eroded image is displayed.
 - The thickness of the characters is reduced.
 - Object boundaries shrink inward.
-<img width="950" height="182" alt="download" src="https://github.com/user-attachments/assets/dcf31e92-8f90-45a3-a4ab-14f3a70517f8" />
+
+<img width="364" height="267" alt="image" src="https://github.com/user-attachments/assets/7ebfd700-4e98-43a9-a795-f9f96a5100e3" />
 
 
 
@@ -179,7 +126,8 @@ plt.show()
 - Dilated image is displayed.
 - The thickness of the characters increases.
 - Object boundaries expand outward.
-<img width="950" height="182" alt="download" src="https://github.com/user-attachments/assets/2f099396-f5af-4594-b7bd-0aa40219c3e8" />
+
+<img width="365" height="262" alt="image" src="https://github.com/user-attachments/assets/a32c16e5-8208-4b7c-9324-3aae3aad6f59" />
 
 
 
